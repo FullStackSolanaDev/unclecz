@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uncle CZ, $UNCLE on BSC</title>
+    <meta name="description" content="Fair launch. 100% community. Meme power on BSC.">
+    <meta property="og:image" content="https://i.ibb.co/W4m64JyK/Picsart-25-09-24-14-05-18-964.png">
+    <link rel="icon" type="image/x-icon" href="https://i.ibb.co/W4m64JyK/Picsart-25-09-24-14-05-18-964.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#f3c322',
+                        dark: '#1a1a1a',
+                        charcoal: '#2f2e2e',
+                        nearWhite: '#fcfcfc',
+                    },
+                    fontFamily: {
+                        heading: ['Poppins', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.dots.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@700;800;900&family=Inter:wght@400;500;600&display=swap');
+        
+        * {
+            cursor: default;
+        }
+        
+        a, button, .clickable {
+            cursor: pointer;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle, #2f2e2e 0%, #1a1a1a 100%);
+            color: #fcfcfc;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+        }
+        
+        .btn-primary {
+            background-color: #f3c322;
+            color: #1a1a1a;
+            border: 2px solid #f3c322;
+            border-radius: 9999px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(243, 195, 34, 0.2);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(243, 195, 34, 0.3);
+        }
+        
+        .btn-secondary {
+            background-color: #2f2e2e;
+            color: #fcfcfc;
+            border: 2px solid #f3c322;
+            border-radius: 9999px;
+            padding: 0.75rem 2rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(243, 195, 34, 0.2);
+        }
+        
+        .card {
+            background-color: #2f2e2e;
+            border: 2px solid #f3c322;
+            border-radius: 1rem;
+            color: #fcfcfc;
+            padding: 1.5rem;
+        }
+        
+        .parallax {
+            transition: transform 0.1s ease;
+        }
+        
+        .marquee {
+            overflow: hidden;
+            white-space: nowrap;
+            box-sizing: border-box;
+        }
+        
+        .marquee span {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 15s linear infinite;
+        }
+        
+        @keyframes marquee {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+        
+        .vanta-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+        
+        .sticky-nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: background-color 0.3s ease;
+        }
+        
+        .pointing-cursor:hover {
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23f3c322' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m15 15-6 6m0 0-6-6m6 6V9a6 6 0 0 1 12 0v3'></path></svg>"), auto;
+        }
+        
+        .masonry-grid {
+            column-count: 2;
+            column-gap: 1rem;
+        }
+        
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .masonry-grid {
+                column-count: 1;
+            }
+        }
+        
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+        
+        .accordion-active .accordion-content {
+            max-height: 500px;
+        }
+        
+        .pie-chart {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #f3c322 0% 60%,
+                #fcfcfc 60% 85%,
+                #2f2e2e 85% 95%,
+                #1a1a1a 95% 100%
+            );
+        }
+    </style>
+</head>
+<body class="font-body">
+    <div id="vanta-bg" class="vanta-bg"></div>
+    
+    <!-- Navigation -->
+    <nav class="sticky-nav bg-dark/90 backdrop-blur-sm py-4">
+        <div class="container mx-auto px-4 flex justify-between items-center">
+            <img src="https://i.ibb.co/Gfv57ngP/Picsart-25-09-24-13-02-29-237.png" alt="Uncle CZ Logo" class="h-8">
+            <div class="hidden md:flex space-x-6">
+                <a href="#about" class="text-nearWhite hover:text-primary transition">About</a>
+                <a href="#token" class="text-nearWhite hover:text-primary transition">Token</a>
+                <a href="#how-to-buy" class="text-nearWhite hover:text-primary transition">How to Buy</a>
+                <a href="#tokenomics" class="text-nearWhite hover:text-primary transition">Tokenomics</a>
+                <a href="#airdrop" class="text-nearWhite hover:text-primary transition">Airdrop</a>
+                <a href="#roadmap" class="text-nearWhite hover:text-primary transition">Roadmap</a>
+                <a href="#faq" class="text-nearWhite hover:text-primary transition">FAQ</a>
+            </div>
+            <div class="flex space-x-2">
+                <a href="https://t.me/UncleCZ_BSC" class="btn-secondary text-sm">Join TG</a>
+                <a href="https://x.com/UncleCZ_BSC" class="btn-primary text-sm">Follow X</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="min-h-screen flex items-center relative overflow-hidden pt-20">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                <h1 class="text-4xl md:text-6xl font-heading text-primary mb-4">UNCLE CZ HAS SPOKEN</h1>
+                <p class="text-xl md:text-2xl text-nearWhite mb-6">The next big meme on BSC is about to land</p>
+                <ul class="space-y-3 mb-8">
+                    <li class="flex items-center"><i data-feather="check-circle" class="text-primary mr-2"></i> 100% community fueled</li>
+                    <li class="flex items-center"><i data-feather="check-circle" class="text-primary mr-2"></i> Fair launch, no presale</li>
+                    <li class="flex items-center"><i data-feather="check-circle" class="text-primary mr-2"></i> Meme power + degen energy</li>
+                </ul>
+                <div class="flex flex-wrap gap-4">
+                    <a href="https://t.me/UncleCZ_BSC" class="btn-primary">Join Telegram</a>
+                    <a href="https://x.com/UncleCZ_BSC" class="btn-secondary">Follow on X</a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center" data-aos="fade-left">
+                <img src="https://i.ibb.co/W4m64JyK/Picsart-25-09-24-14-05-18-964.png" alt="Uncle CZ Pointing" class="w-full max-w-md">
+            </div>
+        </div>
+        <img src="https://i.ibb.co/d1bV0Qn/Picsart-25-09-24-13-03-28-831.png" alt="Parachute with Money Bag" class="absolute top-10 right-10 w-24 md:w-32 parallax" data-speed="0.2">
+    </section>
+
+    <!-- Marquee -->
+    <div class="bg-primary py-3 overflow-hidden">
+        <div class="marquee">
+            <span class="text-dark font-bold text-lg">$UNCLE, fair launch, meme power, degen energy. • $UNCLE, fair launch, meme power, degen energy. • $UNCLE, fair launch, meme power, degen energy. •</span>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading text-center text-primary mb-12" data-aos="fade-up">Who is Uncle CZ</h2>
+            <div class="flex flex-col md:flex-row items-center">
+                <div class="md:w-1/2 mb-10 md:mb-0" data-aos="fade-right">
+                    <p class="text-xl text-nearWhite mb-6">A salute to the boss of vibes on BSC. Pure memes. Pure community. When Uncle CZ points, you ape.</p>
+                </div>
+                <div class="md:w-1/2 flex justify-center relative" data-aos="fade-left">
+                    <img src="https://i.ibb.co/YBLGqMMn/Picsart-25-09-24-14-05-52-664.png" alt="Uncle CZ with Parachute" class="w-full max-w-md">
+                    <div class="absolute inset-0 bg-primary rounded-full opacity-20 blur-xl animate-pulse"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pre-launch Signals -->
+    <section class="py-12 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Launch Countdown -->
+                <div class="card text-center" data-aos="flip-up">
+                    <i data-feather="clock" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Launch Countdown</h3>
+                    <div id="countdown" class="text-2xl font-bold text-primary mb-4">
+                        <div class="flex justify-center space-x-2">
+                            <div>00</div><div>:</div><div>00</div><div>:</div><div>00</div><div>:</div><div>00</div>
+                        </div>
+                    </div>
+                    <p class="text-sm">Launch date: TBA</p>
+                </div>
+                
+                <!-- Telegram -->
+                <div class="card text-center" data-aos="flip-up" data-aos-delay="100">
+                    <i data-feather="message-circle" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Telegram is open</h3>
+                    <p class="mb-4">Join our community of early supporters</p>
+                    <a href="https://t.me/UncleCZ_BSC" class="btn-primary inline-block">Join Now</a>
+                    <p class="text-xs mt-2">early supporters only</p>
+                </div>
+                
+                <!-- X Alerts -->
+                <div class="card text-center" data-aos="flip-up" data-aos-delay="200">
+                    <i data-feather="twitter" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Follow on X</h3>
+                    <p class="mb-4">Get launch alerts and updates</p>
+                    <a href="https://x.com/UncleCZ_BSC" class="btn-primary inline-block">Follow Now</a>
+                </div>
+                
+                <!-- Airdrop -->
+                <div class="card text-center" data-aos="flip-up" data-aos-delay="300">
+                    <i data-feather="gift" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Airdrop Whitelisting</h3>
+                    <p class="mb-4">Coming soon - get notified</p>
+                    <button class="btn-primary inline-block" onclick="openEmailModal()">Get Notified</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Token Info Section -->
+    <section id="token" class="py-20">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row gap-10">
+                <!-- Token Card -->
+                <div class="md:w-1/2 card" data-aos="fade-right">
+                    <h3 class="text-2xl font-heading text-primary mb-6">Token Information</h3>
+                    <div class="space-y-4">
+                        <div class="flex justify-between border-b border-charcoal pb-2">
+                            <span>Name:</span>
+                            <span class="font-semibold">Uncle CZ</span>
+                        </div>
+                        <div class="flex justify-between border-b border-charcoal pb-2">
+                            <span>Ticker:</span>
+                            <span class="font-semibold">$UNCLE</span>
+                        </div>
+                        <div class="flex justify-between border-b border-charcoal pb-2">
+                            <span>Chain:</span>
+                            <span class="font-semibold">BNB Smart Chain</span>
+                        </div>
+                        <div class="flex justify-between border-b border-charcoal pb-2">
+                            <span>Contract:</span>
+                            <span class="font-semibold">Coming soon</span>
+                        </div>
+                        <div class="flex justify-between border-b border-charcoal pb-2">
+                            <span>Decimals:</span>
+                            <span class="font-semibold">18</span>
+                        </div>
+                        <div class="flex justify-between border-b border-charcoal pb-2">
+                            <span>Buy/Sell Tax:</span>
+                            <span class="font-semibold">0%</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>LP:</span>
+                            <span class="font-semibold">100% locked</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fair Launch Rules -->
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <h3 class="text-2xl font-heading text-primary mb-6">Fair Launch Rules</h3>
+                    <div class="card mb-6">
+                        <ul class="space-y-3">
+                            <li class="flex items-center"><i data-feather="check-circle" class="text-primary mr-2"></i> No presale</li>
+                            <li class="flex items-center"><i data-feather="check-circle" class="text-primary mr-2"></i> No team allocation</li>
+                            <li class="flex items-center"><i data-feather="clock" class="text-primary mr-2"></i> Contract renounced</li>
+                            <li class="flex items-center"><i data-feather="clock" class="text-primary mr-2"></i> Locked liquidity</li>
+                        </ul>
+                    </div>
+                    <div class="card bg-primary/10 border-primary text-center">
+                        <i data-feather="lock" class="text-primary mx-auto mb-2"></i>
+                        <p class="font-semibold">Audit and CA appear here after launch</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How to Buy Section -->
+    <section id="how-to-buy" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading text-center text-primary mb-12" data-aos="fade-up">How to Buy $UNCLE</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Step 1 -->
+                <div class="card text-center pointing-cursor" data-aos="zoom-in">
+                    <div class="text-4xl font-heading text-primary mb-4">1</div>
+                    <i data-feather="download" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Install Wallet</h3>
+                    <p>Get a wallet that supports BSC (Trust Wallet, MetaMask)</p>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="card text-center pointing-cursor" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="text-4xl font-heading text-primary mb-4">2</div>
+                    <i data-feather="dollar-sign" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Get BNB</h3>
+                    <p>Buy BNB and transfer to BSC network</p>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="card text-center pointing-cursor" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="text-4xl font-heading text-primary mb-4">3</div>
+                    <i data-feather="settings" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Set Slippage</h3>
+                    <p>On launch day, set slippage as advised here</p>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="card text-center pointing-cursor" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="text-4xl font-heading text-primary mb-4">4</div>
+                    <i data-feather="repeat" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Swap for $UNCLE</h3>
+                    <p>Swap your BNB for $UNCLE on the selected DEX</p>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4" data-aos="fade-up">
+                <a href="#" class="btn-primary">Open DEX</a>
+                <a href="#" class="btn-secondary">Add $UNCLE to Wallet</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tokenomics Section -->
+    <section id="tokenomics" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading text-center text-primary mb-12" data-aos="fade-up">Tokenomics</h2>
+            <div class="flex flex-col md:flex-row items-center gap-10">
+                <div class="md:w-1/2 flex flex-col items-center" data-aos="fade-right">
+                    <div class="pie-chart mb-6"></div>
+                    <div class="grid grid-cols-2 gap-4 w-full max-w-xs">
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-primary mr-2"></div>
+                            <span>Liquidity 60%</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-nearWhite mr-2"></div>
+                            <span>Community 25%</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-charcoal mr-2"></div>
+                            <span>Treasury 10%</span>
+                        </div>
+                        <div class="flex items-center">
+                            <div class="w-4 h-4 bg-dark mr-2"></div>
+                            <span>CEX 5%</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:w-1/2" data-aos="fade-left">
+                    <img src="https://i.ibb.co/2fmtyDk/Picsart-25-09-24-14-06-26-897.png" alt="Uncle CZ Arms Crossed" class="w-full max-w-md mx-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Airdrop Section -->
+    <section id="airdrop" class="py-20 bg-dark relative overflow-hidden">
+        <img src="https://i.ibb.co/d1bV0Qn/Picsart-25-09-24-13-03-28-831.png" alt="Parachute" class="absolute top-10 left-10 w-20 opacity-50 parallax" data-speed="0.1">
+        <img src="https://i.ibb.co/d1bV0Qn/Picsart-25-09-24-13-03-28-831.png" alt="Parachute" class="absolute bottom-10 right-10 w-16 opacity-30 parallax" data-speed="0.15">
+        <div class="container mx-auto px-4 relative z-10">
+            <h2 class="text-3xl md:text-4xl font-heading text-center text-primary mb-6" data-aos="fade-up">Parachute Airdrops</h2>
+            <p class="text-xl text-center text-nearWhite mb-12 max-w-2xl mx-auto" data-aos="fade-up">Complete simple missions. Win parachute drops.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                <!-- Mission 1 -->
+                <div class="card text-center" data-aos="flip-up">
+                    <i data-feather="twitter" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Follow on X</h3>
+                    <p>Follow @UncleCZ_BSC on X</p>
+                </div>
+                
+                <!-- Mission 2 -->
+                <div class="card text-center" data-aos="flip-up" data-aos-delay="100">
+                    <i data-feather="message-circle" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Join Telegram</h3>
+                    <p>Join our Telegram community</p>
+                </div>
+                
+                <!-- Mission 3 -->
+                <div class="card text-center" data-aos="flip-up" data-aos-delay="200">
+                    <i data-feather="image" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Post a Meme</h3>
+                    <p>Share a meme with #UncleCZ</p>
+                </div>
+                
+                <!-- Mission 4 -->
+                <div class="card text-center" data-aos="flip-up" data-aos-delay="300">
+                    <i data-feather="users" class="text-primary mx-auto mb-4" width="48" height="48"></i>
+                    <h3 class="text-xl font-heading mb-2">Invite Friends</h3>
+                    <p>Bring friends to the community</p>
+                </div>
+            </div>
+            
+            <div class="text-center" data-aos="fade-up">
+                <button class="btn-primary">Enter Airdrop</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Roadmap Section -->
+    <section id="roadmap" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading text-center text-primary mb-12" data-aos="fade-up">Roadmap</h2>
+            
+            <div class="relative">
+                <!-- Timeline line -->
+                <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-primary/30"></div>
+                
+                <!-- Phase 1 -->
+                <div class="mb-16 relative z-10" data-aos="fade-right">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-10 md:text-right mb-4 md:mb-0">
+                            <h3 class="text-2xl font-heading text-primary">Phase 1: Launch</h3>
+                            <ul class="list-disc list-inside mt-4 ml-6">
+                                <li>Website live</li>
+                                <li>Fair launch announcement</li>
+                                <li>First 100 memes</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2 flex justify-center md:justify-start">
+                            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center">
+                                <div class="w-4 h-4 rounded-full bg-dark"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Phase 2 -->
+                <div class="mb-16 relative z-10" data-aos="fade-left">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 order-2 md:pl-10 mb-4 md:mb-0">
+                            <h3 class="text-2xl font-heading text-primary">Phase 2: Growth</h3>
+                            <ul class="list-disc list-inside mt-4 ml-6">
+                                <li>CEX outreach</li>
+                                <li>Partnerships</li>
+                                <li>Meme contest</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2 order-1 flex justify-center md:justify-end">
+                            <div class="w-8 h-8 rounded-full bg-primary/30 flex items-center justify-center">
+                                <div class="w-4 h-4 rounded-full bg-primary"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Phase 3 -->
+                <div class="relative z-10" data-aos="fade-right">
+                    <div class="md:flex items-center">
+                        <div class="md:w-1/2 md:pr-10 md:text-right mb-4 md:mb-0">
+                            <h3 class="text-2xl font-heading text-primary">Phase 3: Empire</h3>
+                            <ul class="list-disc list-inside mt-4 ml-6">
+                                <li>Tools and mini games</li>
+                                <li>Bigger drops</li>
+                                <li>Merch</li>
+                            </ul>
+                        </div>
+                        <div class="md:w-1/2 flex justify-center md:justify-start">
+                            <div class="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+                                <div class="w-4 h-4 rounded-full bg-primary/50"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Feed Section -->
+    <section class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading text-center text-primary mb-12" data-aos="fade-up">Live Feed</h2>
+            <div class="max-w-2xl mx-auto" data-aos="fade-up">
+                <a class="twitter-timeline" data-height="500" href="https://twitter.com/UncleCZ_BSC?ref_src=twsrc%5Etfw">Tweets by UncleCZ_BSC</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Meme Gallery -->
+    <section id="gallery" class="py-20">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading text-center text-primary mb-12" data-aos="fade-up">Meme Arsenal</h2>
+            
+            <div class="masonry-grid">
+                <div class="masonry-item" data-aos="zoom-in">
+                    <img src="https://i.postimg.cc/RV3v4xWj/IMG-1898.jpg" alt="Meme 1" class="w-full rounded-lg cursor-pointer" onclick="openLightbox(this)">
+                </div>
+                <div class="masonry-item" data-aos="zoom-in" data-aos-delay="100">
+                    <img src="https://i.postimg.cc/XvWWfZsb/IMG-1899.jpg" alt="Meme 2" class="w-full rounded-lg cursor-pointer" onclick="openLightbox(this)">
+                </div>
+                <div class="masonry-item" data-aos="zoom-in" data-aos-delay="200">
+                    <img src="https://i.postimg.cc/YSxHbpPm/IMG-1900.jpg" alt="Meme 3" class="w-full rounded-lg cursor-pointer" onclick="openLightbox(this)">
+                </div>
+                <div class="masonry-item" data-aos="zoom-in" data-aos-delay="300">
+                    <img src="https://i.postimg.cc/htTgQ8bs/IMG-1901.jpg" alt="Meme 4" class="w-full rounded-lg cursor-pointer" onclick="openLightbox(this)">
+                </div>
+                <div class="masonry-item" data-aos="zoom-in" data-aos-delay="400">
+                    <img src="https://i.postimg.cc/zX98f2W3/IMG-1902.jpg" alt="Meme 5" class="w-full rounded-lg cursor-pointer" onclick="openLightbox(this)">
+                </div>
+                <div class="masonry-item" data-aos="zoom-in" data-aos-delay="500">
+                    <img src="https://i.postimg.cc/85KVgZNp/IMG-1903.jpg" alt="Meme 6" class="w-full rounded-lg cursor-pointer" onclick="openLightbox(this)">
+                </div>
+                <div class="masonry-item" data-aos="zoom-in" data-aos-delay="600">
+                    <img src="https://i.postimg.cc/Hnr1YbkQ/IMG-1904.jpg" alt="Meme 7" class="w-full rounded-lg cursor-pointer" onclick="openLightbox(this)">
+                </div>
+                <div class="masonry-item" data-aos="zoom-in" data-aos-delay="700">
+                    <img src="https://i.postimg.cc/bJNj57XV/IMG-1905.jpg" alt="Meme 8" class="w-full rounded-lg cursor-pointer" onclick="openLightbox(this)">
+                </div>
+                <div class="masonry-item" data-aos="zoom-in" data-aos-delay="800">
+                    <img src="https://i.postimg.cc/d3gPLDhg/IMG-1906.jpg" alt="Meme 9" class="w-full rounded-lg cursor-pointer" onclick="openLightbox(this)">
+                </div>
+                <div class="masonry-item" data-aos="zoom-in" data-aos-delay="900">
+                    <img src="https://i.postimg.cc/9XkjxgL1/IMG-1907.jpg" alt="Meme 10" class="w-full rounded-lg cursor-pointer" onclick="openLightbox(this)">
+                </div>
+            </div>
+            
+            <div class="text-center mt-12" data-aos="fade-up">
+                <button class="btn-secondary">Upload Meme</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="py-20 bg-dark">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-heading text-center text-primary mb-12" data-aos="fade-up">Frequently Asked Questions</h2>
+            
+            <div class="max-w-3xl mx-auto space-y-4">
+                <!-- FAQ 1 -->
+                <div class="card accordion" data-aos="fade-up">
+                    <div class="flex justify-between items-center cursor-pointer accordion-header">
+                        <h3 class="text-lg font-heading">What is $UNCLE?</h3>
+                        <i data-feather="chevron-down" class="accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content mt-4">
+                        <p>$UNCLE is a community-driven meme token on BSC celebrating the vibes of Uncle CZ. No utility, just memes and community.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 2 -->
+                <div class="card accordion" data-aos="fade-up" data-aos-delay="100">
+                    <div class="flex justify-between items-center cursor-pointer accordion-header">
+                        <h3 class="text-lg font-heading">Is there a presale?</h3>
+                        <i data-feather="chevron-down" class="accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content mt-4">
+                        <p>No presale. Fair launch only. 100% community.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 3 -->
+                <div class="card accordion" data-aos="fade-up" data-aos-delay="200">
+                    <div class="flex justify-between items-center cursor-pointer accordion-header">
+                        <h3 class="text-lg font-heading">What is the tax?</h3>
+                        <i data-feather="chevron-down" class="accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content mt-4">
+                        <p>Tax details will be announced before launch. Expect low or zero taxes.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 4 -->
+                <div class="card accordion" data-aos="fade-up" data-aos-delay="300">
+                    <div class="flex justify-between items-center cursor-pointer accordion-header">
+                        <h3 class="text-lg font-heading">How do I add $UNCLE to my wallet?</h3>
+                        <i data-feather="chevron-down" class="accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content mt-4">
+                        <p>After launch, use the "Add $UNCLE to Wallet" button or manually add the contract address.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 5 -->
+                <div class="card accordion" data-aos="fade-up" data-aos-delay="400">
+                    <div class="flex justify-between items-center cursor-pointer accordion-header">
+                        <h3 class="text-lg font-heading">When airdrop?</h3>
+                        <i data-feather="chevron-down" class="accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content mt-4">
+                        <p>Airdrop details will be announced soon after launch. Follow our socials for updates.</p>
+                    </div>
+                </div>
+                
+                <!-- FAQ 6 -->
+                <div class="card accordion" data-aos="fade-up" data-aos-delay="500">
+                    <div class="flex justify-between items-center cursor-pointer accordion-header">
+                        <h3 class="text-lg font-heading">Which CEX?</h3>
+                        <i data-feather="chevron-down" class="accordion-icon"></i>
+                    </div>
+                    <div class="accordion-content mt-4">
+                        <p>CEX listings are part of Phase 2. We'll announce partnerships as they develop.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-20 relative">
+        <div class="absolute inset-0 bg-charcoal opacity-90" style="background-image: url('https://i.ibb.co/Gfv57ngP/Picsart-25-09-24-13-02-29-237.png'); background-repeat: repeat; background-size: 300px;"></div>
+        <div class="container mx-auto px-4 relative z-10 text-center">
+            <h2 class="text-3xl md:text-5xl font-heading text-primary mb-6" data-aos="fade-up">When Uncle CZ points, you ape.</h2>
+            <div class="flex flex-wrap justify-center gap-4" data-aos="fade-up" data-aos-delay="200">
+                <a href="https://t.me/UncleCZ_BSC" class="btn-primary">Join Telegram</a>
+                <a href="https://x.com/UncleCZ_BSC" class="btn-secondary">Follow on X</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 bg-dark">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-8">
+                <img src="https://i.ibb.co/Gfv57ngP/Picsart-25-09-24-13-02-29-237.png" alt="Uncle CZ Logo" class="h-8 mb-6 md:mb-0">
+                <div class="flex space-x-4 mb-6 md:mb-0">
+                    <a href="https://t.me/UncleCZ_BSC" class="text-nearWhite hover:text-primary transition"><i data-feather="message-circle" width="24"></i></a>
+                    <a href="https://x.com/UncleCZ_BSC" class="text-nearWhite hover:text-primary transition"><i data-feather="twitter" width="24"></i></a>
+                    <a href="mailto:info@unclecz.com" class="text-nearWhite hover:text-primary transition"><i data-feather="mail" width="24"></i></a>
+                </div>
+            </div>
+            
+            <div class="text-center text-sm text-nearWhite/70 mb-6">
+                <p>$UNCLE is a meme token with no intrinsic value. Do your own research. Not financial advice.</p>
+            </div>
+            
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <p class="text-nearWhite/70">Contract: [Coming soon] <button onclick="copyContract()" class="ml-2 text-primary"><i data-feather="copy" width="16"></i></button></p>
+                </div>
+                <div class="flex space-x-4">
+                    <a href="#" class="text-nearWhite/70 hover:text-primary transition">Terms</a>
+                    <a href="#" class="text-nearWhite/70 hover:text-primary transition">Privacy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="fixed inset-0 bg-black/90 z-50 hidden items-center justify-center">
+        <div class="relative max-w-4xl max-h-full">
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-full">
+            <button onclick="closeLightbox()" class="absolute top-4 right-4 text-white text-2xl"><i data-feather="x"></i></button>
+        </div>
+    </div>
+
+    <!-- Email Modal -->
+    <div id="email-modal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center">
+        <div class="bg-charcoal border border-primary rounded-lg p-6 max-w-md w-full mx-4">
+            <h3 class="text-xl font-heading text-primary mb-4">Get Airdrop Notifications</h3>
+            <form>
+                <div class="mb-4">
+                    <label class="block text-nearWhite mb-2">Email Address</label>
+                    <input type="email" class="w-full bg-dark border border-primary rounded px-4 py-2 text-nearWhite" placeholder="your@email.com">
+                </div>
+                <div class="flex justify-end space-x-3">
+                    <button type="button" onclick="closeEmailModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Notify Me</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize animations
+        AOS.init({
+            duration: 800,
+            once: true
+        });
+        
+        // Initialize feather icons
+        feather.replace();
+        
+        // Initialize Vanta.js background
+        VANTA.DOTS({
+            el: "#vanta-bg",
+            mouseControls: true,
+            touchControls: true,
+            gyroControls: false,
+            minHeight: 200.00,
+            minWidth: 200.00,
+            scale: 1.00,
+            scaleMobile: 1.00,
+            color: 0xf3c322,
+            color2: 0x2f2e2e,
+            backgroundColor: 0x1a1a1a,
+            size: 2.00,
+            spacing: 40.00
+        });
+        
+        // Parallax effect
+        document.addEventListener('scroll', function() {
+            const parallaxElements = document.querySelectorAll('.parallax');
+            const scrollPosition = window.pageYOffset;
+            
+            parallaxElements.forEach(function(element) {
+                const speed = parseFloat(element.getAttribute('data-speed')) || 0.5;
+                const yPos = -(scrollPosition * speed);
+                element.style.transform = `translateY(${yPos}px)`;
+            });
+        });
+        
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', function() {
+                const accordion = this.parentElement;
+                accordion.classList.toggle('accordion-active');
+                
+                const icon = this.querySelector('.accordion-icon');
+                if (accordion.classList.contains('accordion-active')) {
+                    feather.icons['chevron-up'].replace(icon);
+                } else {
+                    feather.icons['chevron-down'].replace(icon);
+                }
+            });
+        });
+        
+        // Lightbox functionality
+        function openLightbox(img) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            lightboxImg.src = img.src;
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+        
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
+        
+        // Email modal functionality
+        function openEmailModal() {
+            const modal = document.getElementById('email-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+        
+        function closeEmailModal() {
+            const modal = document.getElementById('email-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+        
+        // Copy contract address
+        function copyContract() {
+            navigator.clipboard.writeText("[to be announced]");
+            alert("Contract address copied to clipboard!");
+        }
+        
+        // Initialize Twitter widget
+        window.twttr = (function(d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0],
+            t = window.twttr || {};
+            if (d.getElementById(id)) return t;
+            js = d.createElement(s);
+            js.id = id;
+            js.src = "https://platform.twitter.com/widgets.js";
+            fjs.parentNode.insertBefore(js, fjs);
+            t._e = [];
+            t.ready = function(f) {
+                t._e.push(f);
+            };
+            return t;
+        }(document, "script", "twitter-wjs"));
+    </script>
+    
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Uncle CZ",
+      "url": "https://unclecz.com",
+      "logo": "https://i.ibb.co/W4m64JyK/Picsart-25-09-24-14-05-18-964.png",
+      "sameAs": [
+        "https://t.me/UncleCZ_BSC",
+        "https://x.com/UncleCZ_BSC"
+      ]
+    }
+    </script>
+</body>
+</html>
